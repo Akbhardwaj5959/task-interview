@@ -1,5 +1,6 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import HealthIndicator from "./components/HealthIndicator";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -19,10 +20,22 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
+        <body className="bg-white text-gray-900 min-h-screen flex flex-col">
+        <header className="p-4 bg-white shadow-md flex justify-between items-center">
+          <h1 className="text-2xl font-bold color-black">My Next.js App</h1>
+          <nav className="space-x-8 text-gray-700">
+            <a href="/upload" className="hover:text-blue-600 transition">Upload</a>
+            <a href="/chat" className="hover:text-blue-600 transition">Chat</a>
+            <a href="/collection" className="hover:text-blue-600 transition">Collection</a>
+          </nav>
+          <HealthIndicator />
+        </header>
+
+        <main className="flex-grow container mx-auto p-6 flex flex-col items-center">
+          {children}
+        </main>
+
+        
       </body>
     </html>
   );
